@@ -236,6 +236,38 @@ export const coursework = [
     ],
     "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework",
     "image": "tdiii/respuesta.webp"
+  },
+  {
+    "name": [
+      "Sistema Distribuido de Control mediante RS-485 y ESP32",
+      "Distributed Control System Using RS-485 and ESP32"
+    ],
+    "area": [
+      "Técnicas Digitales III",
+      "Digital Techniques III"
+    ],
+    "description": [
+      "Cuatro ESP32 coordinan el acceso, el ambiente y el consumo eléctrico por un bus RS-485. Técnicas Digitales III · UTN-FRP · 2026.",
+      "Four ESP32 boards coordinate access, environmental control and energy management over RS-485. Digital Techniques III · UTN-FRP · 2026."
+    ],
+    "status": [
+      "Prototipo implementado y validado experimentalmente",
+      "Implemented and experimentally validated prototype"
+    ],
+    "technologies": [
+      "ESP32",
+      "MAX485",
+      "RS-485",
+      "UART",
+      "P6",
+      "CRC-8"
+    ],
+    "page": [
+      "trabajos-universitarios/control-distribuido-rs485/",
+      "en/coursework/rs485-distributed-control/"
+    ],
+    "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/digital-techniques-iii/rs485-distributed-control-system",
+    "image": "rs485/prototype.webp"
   }
 ];
 export const profile = [
