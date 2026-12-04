@@ -1,43 +1,37 @@
-# Engineering-Portfolio
+# Nicolás Nahuel Fontana · Engineering Portfolio
 
-**Language:** [🇦🇷 Español](README.md) | 🇬🇧 English
+[Español](README.md) · [English](README.en.md)
 
-### Electronic Engineering Student Portfolio
+I am an advanced Electronic Engineering student at UTN Facultad Regional Paraná, with expected graduation in 2027.
 
-I am an advanced **Electronic Engineering** student at **Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP)**, Argentina. This portfolio brings together academic projects and technical work related to telecommunications, network infrastructure, wireless systems, and electronics.
+My work focuses on telecommunications, data networks, wireless communications and electronic systems. My projects combine field surveys, design, simulation and implementation across optical networks and digital systems.
 
-Its purpose is to present the technical problem, engineering methodology, tools, and documented outcomes of each project, clearly distinguishing between designed, simulated, implemented, and experimentally evaluated work.
+My final project proposal has been approved, and I hold institutional authorization to undertake supervised professional practice (PPS).
 
-## Technical knowledge
+[Portfolio](https://nicolasfontana-creator.github.io/engineering-portfolio/en/) · [GitHub](https://github.com/NicolasFontana-creator)
 
-- **Telecommunications:** FTTH/GPON fiber-optic networks, microwave radio links, and mobile networks.
-- **Networks and infrastructure:** IP networking, network services, and virtualization.
-- **Wireless communications and IoT:** LoRaWAN, MQTT, and telemetry.
-- **Engineering tools:** MATLAB, Node-RED, InfluxDB, Grafana, and data analysis.
+## Catalogue
 
-## Featured projects
+| Project | Status | Documentation |
+|---|---|---|
+| FTTH/GPON access network design | Academic design | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/ftth-gpon/) · [GitHub](https://github.com/NicolasFontana-creator/ftth-gpon-network-design) |
+| Microwave radio link design | Academic design | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/microwave-radio-link/) · [GitHub](https://github.com/NicolasFontana-creator/microwave-radio-link-design) |
+| LoRaWAN IoT infrastructure | Functional software | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lorawan-iot-infrastructure/) · [GitHub](https://github.com/NicolasFontana-creator/lorawan-iot-infrastructure) |
+| Cellular Network Planning and Coverage Analysis | Field measurements and implemented automation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lte-coverage/) · [GitHub](https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis) |
+| Satellite LoRa gateway | In development | — |
+| CanSat communications system | Academic design | — |
+| Multi-site enterprise network design | Academic simulation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/enterprise-lan/) · [GitHub](https://github.com/NicolasFontana-creator/enterprise-lan-network-design) |
+| FIR/IIR filtering for ECG signals | Coursework | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/coursework/ecg-filtering/) · [GitHub](https://github.com/NicolasFontana-creator/electronic-engineering-coursework) |
 
-| Project | Field | Status / type of work |
-| --- | --- | --- |
-| FTTH/GPON Network Design | Fiber-optic networks | Academic design |
-| Microwave Radio Link using Ceragon IP-20N | Microwave communications | Academic design |
-| LoRaWAN IoT Infrastructure | Internet of Things | Academic project |
-| Cellular Network Planning and Coverage Analysis | Mobile networks | Academic project |
-| Satellite LoRa Gateway | Satellite communications | Project in development |
-| CanSat Communications System | Wireless systems | Academic design |
+## Technical skills
 
-Projects will be progressively published in **independent repositories**, including technical documentation, supporting files, and available results. Links will be added as each repository is prepared.
+- **Telecommunications** — FTTH/GPON · Optical fibre · Microwave · Mobile and wireless networks · Transport
+- **Networks and infrastructure** — TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualization
+- **IoT and data processing** — LoRaWAN · TTN · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse
+- **Electronics and embedded systems** — Microcontrollers · Interfaces · Digital systems · RF modules
+- **Digital signal processing** — MATLAB · FIR/IIR · Signal analysis · Simulation
+- **Software and engineering tools** — C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs
 
-## Portfolio website
+Astro · TypeScript · GitHub Actions · GitHub Pages.
 
-The website will be accessible after its first successful GitHub Pages deployment:
-
-[Visit Engineering-Portfolio](https://nicolasfontana-creator.github.io/engineering-portfolio/)
-
-## Contact
-
-- [GitHub profile](https://github.com/NicolasFontana-creator)
-
----
-
-<sub>Website maintenance documentation: [Local development](docs/DEVELOPMENT.md) · [Deployment](docs/DEPLOYMENT.md).</sub>
+[Local development](docs/DEVELOPMENT.md) · [GitHub Pages](docs/DEPLOYMENT.md)

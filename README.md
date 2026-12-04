@@ -1,43 +1,37 @@
-# Engineering-Portfolio
+# Nicolás Nahuel Fontana · Engineering Portfolio
 
-**Idioma:** 🇦🇷 Español | [🇬🇧 English](README.en.md)
+[Español](README.md) · [English](README.en.md)
 
-### Portfolio de Ingeniería Electrónica
+Soy estudiante avanzado de Ingeniería Electrónica en la UTN Facultad Regional Paraná, con graduación estimada en 2027.
 
-Soy estudiante avanzado de **Ingeniería Electrónica** en la **Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP)**. Este portfolio reúne proyectos académicos y desarrollos técnicos relacionados con telecomunicaciones, infraestructura de redes, sistemas inalámbricos y electrónica.
+Mi formación se orienta a las telecomunicaciones, las redes de datos, las comunicaciones inalámbricas y los sistemas electrónicos. En mis proyectos combino relevamientos, diseño, simulación e implementación para estudiar desde redes ópticas hasta sistemas digitales.
 
-El objetivo es presentar el problema abordado, la metodología de ingeniería aplicada, las herramientas utilizadas y los resultados documentados de cada proyecto, distinguiendo los trabajos diseñados, simulados, implementados y evaluados experimentalmente.
+Cuento con el anteproyecto de Proyecto Final aprobado y la certificación institucional que me habilita a realizar las Prácticas Profesionales Supervisadas (PPS).
+
+[Portfolio](https://nicolasfontana-creator.github.io/engineering-portfolio/) · [GitHub](https://github.com/NicolasFontana-creator)
+
+## Catálogo
+
+| Proyecto | Estado | Documentación |
+|---|---|---|
+| Diseño de red FTTH/GPON | Diseño académico | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/proyectos/ftth-gpon/) · [GitHub](https://github.com/NicolasFontana-creator/ftth-gpon-network-design) |
+| Radioenlace de microondas | Diseño académico | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/proyectos/radioenlace-microondas/) · [GitHub](https://github.com/NicolasFontana-creator/microwave-radio-link-design) |
+| Infraestructura IoT LoRaWAN | Software implementado | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/proyectos/infraestructura-iot-lorawan/) · [GitHub](https://github.com/NicolasFontana-creator/lorawan-iot-infrastructure) |
+| Planificación y Análisis de Cobertura de Redes Celulares | Mediciones de campo y automatización implementada | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/proyectos/cobertura-lte/) · [GitHub](https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis) |
+| Gateway LoRa satelital | En desarrollo | — |
+| Sistema de comunicaciones CanSat | Diseño académico | — |
+| Diseño de red empresarial multisede | Simulación académica | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/proyectos/red-empresarial/) · [GitHub](https://github.com/NicolasFontana-creator/enterprise-lan-network-design) |
+| Filtros FIR/IIR para señales ECG | Trabajo universitario | [Ficha](https://nicolasfontana-creator.github.io/engineering-portfolio/trabajos-universitarios/filtros-ecg/) · [GitHub](https://github.com/NicolasFontana-creator/electronic-engineering-coursework) |
 
 ## Áreas de conocimiento
 
-- **Redes de telecomunicaciones:** fibra óptica FTTH/GPON, radioenlaces de microondas y redes móviles.
-- **Redes e infraestructura:** redes IP, servicios de red y virtualización.
-- **Comunicaciones inalámbricas e IoT:** LoRaWAN, MQTT y telemetría.
-- **Herramientas de ingeniería:** MATLAB, Node-RED, InfluxDB, Grafana y análisis de datos.
+- **Telecomunicaciones** — FTTH/GPON · Fibra óptica · Microondas · Redes móviles e inalámbricas · Transporte
+- **Redes e infraestructura** — TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualización
+- **IoT y procesamiento de datos** — LoRaWAN · TTN · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse
+- **Electrónica y sistemas embebidos** — Microcontroladores · Interfaces · Sistemas digitales · Módulos RF
+- **Procesamiento digital de señales** — MATLAB · FIR/IIR · Análisis de señales · Simulación
+- **Software y herramientas de ingeniería** — C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs
 
-## Proyectos destacados
+Astro · TypeScript · GitHub Actions · GitHub Pages.
 
-| Proyecto | Área | Estado / tipo de trabajo |
-| --- | --- | --- |
-| Diseño de red FTTH/GPON | Redes de fibra óptica | Diseño académico |
-| Radioenlace de microondas con Ceragon IP-20N | Radioenlaces | Diseño académico |
-| Infraestructura IoT LoRaWAN | Internet de las cosas | Trabajo académico |
-| Planificación y Análisis de Cobertura de Redes Celulares | Redes móviles | Trabajo académico |
-| Gateway LoRa satelital | Comunicaciones satelitales | Proyecto en desarrollo |
-| Sistema de comunicaciones CanSat | Sistemas inalámbricos | Diseño académico |
-
-Los proyectos se publicarán progresivamente en **repositorios independientes**, con documentación, archivos técnicos y resultados disponibles. Los enlaces se incorporarán a medida que se prepare cada repositorio.
-
-## Portfolio web
-
-La página web estará disponible una vez completada su publicación con GitHub Pages:
-
-[Visitar Engineering-Portfolio](https://nicolasfontana-creator.github.io/engineering-portfolio/)
-
-## Contacto
-
-- [Perfil de GitHub](https://github.com/NicolasFontana-creator)
-
----
-
-<sub>Documentación para mantener este sitio: [Desarrollo local](docs/DEVELOPMENT.md) · [Publicación](docs/DEPLOYMENT.md).</sub>
+[Local development](docs/DEVELOPMENT.md) · [GitHub Pages](docs/DEPLOYMENT.md)
