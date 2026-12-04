@@ -12,6 +12,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0a1322" />
   <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="author" content="Nicolás Nahuel Fontana" />
+  <meta property="og:title" content={title} />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
   <slot name="head" />
   <title>{title}</title>
 </head>

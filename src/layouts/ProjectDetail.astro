@@ -13,7 +13,7 @@ interface Props {
 const { title, description, lang, alternatePath, repository, collection } = Astro.props.frontmatter;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const coursework = collection === 'coursework';
-const projects = `${base}/#${coursework ? 'coursework' : 'projects'}`;
+const projects = `${base}/${lang === 'en' ? 'en/' : ''}#${coursework ? 'coursework' : 'projects'}`;
 const alternate = `${base}/${alternatePath}`;
 const english = lang === 'en';
 const backLabel = english ? '← Academic Coursework' : '← Trabajos Universitarios';
@@ -26,7 +26,7 @@ const otherLang = english ? 'es' : 'en';
   </Fragment>
   <main class="container detail">
     <nav class="detail-nav" aria-label={english ? 'Project navigation' : 'Navegación del proyecto'}>
-      <a href={projects}>{coursework ? backLabel : english ? '← Portfolio projects (Spanish)' : '← Proyectos seleccionados'}</a>
+      <a href={projects}>{coursework ? backLabel : english ? '← Portfolio projects' : '← Proyectos seleccionados'}</a>
       <a href={alternate} lang={otherLang} hreflang={otherLang}>{english ? 'Español' : 'English'}</a>
     </nav>
     <article>
@@ -34,7 +34,7 @@ const otherLang = english ? 'es' : 'en';
       <a href={repository}>{english ? 'View project on GitHub' : 'Ver proyecto en GitHub'}</a>
       <slot />
     </article>
-    <a href={projects}>{coursework ? backLabel : english ? '← Back to projects (Spanish)' : '← Volver a proyectos'}</a>
+    <a href={projects}>{coursework ? backLabel : english ? '← Back to projects' : '← Volver a proyectos'}</a>
   </main>
 </BaseLayout>
 
