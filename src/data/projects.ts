@@ -156,31 +156,33 @@ const catalog = [
   },
   {
     "name": [
-      "Sistema de comunicaciones CanSat",
-      "CanSat communications system"
+      "Diseño de Estación Terrena y Sistema de Comunicaciones para CanSat",
+      "CanSat Ground Station and Communications System Design"
     ],
     "area": [
       "Sistemas inalámbricos",
       "Wireless systems"
     ],
     "description": [
-      "Diseño del enlace de telemetría entre CanSat y estación terrena.",
-      "Design of the telemetry link between a CanSat and its ground station."
+      "Diseño preliminar del enlace Zigbee de 2,4 GHz y de la estación terrena. Comparación de antenas y emplazamientos bajo deriva, telemetría y confirmación de telecomandos.",
+      "Preliminary design of a 2.4 GHz Zigbee link and ground station. Antennas and station locations are compared under wind drift, alongside telemetry and command verification."
     ],
     "status": [
-      "Diseño académico",
-      "Academic design"
+      "Diseño preliminar (PDR)",
+      "Preliminary design (PDR)"
     ],
     "technologies": [
-      "CanSat",
-      "RF"
+      "RF",
+      "Zigbee",
+      "XBee-PRO S2B",
+      "MATLAB"
     ],
     "page": [
-      "",
-      ""
+      "proyectos/estacion-terrena-cansat/",
+      "en/projects/cansat-ground-station/"
     ],
-    "repository": "",
-    "image": ""
+    "repository": "https://github.com/NicolasFontana-creator/cansat-ground-station-design",
+    "image": "cansat/margin.webp"
   },
   {
     "name": [

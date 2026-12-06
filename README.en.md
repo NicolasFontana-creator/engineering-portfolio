@@ -18,7 +18,7 @@ My final-year project proposal has been approved, and I hold the institutional c
 | Microwave radio link design | Academic design | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/microwave-radio-link/) · [GitHub](https://github.com/NicolasFontana-creator/microwave-radio-link-design) |
 | LoRaWAN IoT infrastructure | Functional software | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lorawan-iot-infrastructure/) · [GitHub](https://github.com/NicolasFontana-creator/lorawan-iot-infrastructure) |
 | Cellular Network Planning and Coverage Analysis | Academic design — Documentation in preparation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lte-coverage/) · [GitHub](https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis) |
-| CanSat communications system | Academic design | — |
+| CanSat Ground Station and Communications System Design | Preliminary design | [Details](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/cansat-ground-station/) · [GitHub](https://github.com/NicolasFontana-creator/cansat-ground-station-design) |
 | Multi-site enterprise network design | Academic simulation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/enterprise-lan/) · [GitHub](https://github.com/NicolasFontana-creator/enterprise-lan-network-design) |
 | FIR/IIR filtering for ECG signals | Coursework | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/coursework/ecg-filtering/) · [GitHub](https://github.com/NicolasFontana-creator/electronic-engineering-coursework) |
 
