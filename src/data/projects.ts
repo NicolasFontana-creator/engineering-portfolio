@@ -280,12 +280,12 @@ export const coursework = [
 export const profile = [
   [
     "Soy estudiante avanzado de Ingeniería Electrónica en la Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP), con graduación estimada en 2027.",
-    "Mi formación y mis intereses profesionales se orientan principalmente a dos áreas: las telecomunicaciones y los sistemas electrónicos embebidos. En telecomunicaciones, me interesa el diseño, la planificación y el análisis de sistemas de comunicación, incluyendo enlaces radioeléctricos, redes de acceso e infraestructura de transmisión. En electrónica, me enfoco en el diseño de circuitos, la programación de microcontroladores y el desarrollo de sistemas embebidos aplicados a las comunicaciones.",
+    "Mi formación se orienta al diseño y desarrollo de soluciones de ingeniería en telecomunicaciones y electrónica. Me interesa especialmente la planificación, el dimensionamiento y el análisis de sistemas de comunicación, así como el diseño de circuitos electrónicos y el desarrollo de hardware y firmware para sistemas embebidos, combinando herramientas de simulación, programación y validación experimental.",
     "Cuento con el anteproyecto de mi Proyecto Final de carrera aprobado y con la certificación institucional de la UTN que me habilita para realizar las Prácticas Profesionales Supervisadas (PPS)."
   ],
   [
     "I am an advanced Electronic Engineering student at the Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP), and expect to graduate in 2027.",
-    "My studies and professional interests focus on telecommunications and embedded electronic systems. In telecommunications, I am interested in the design, planning and analysis of communication systems, including RF links, access networks and transmission infrastructure. In electronics, I focus on circuit design, microcontroller programming and the development of embedded systems for communications.",
+    "My academic background focuses on the design and development of engineering solutions in telecommunications and electronics. I am particularly interested in the planning, dimensioning, and analysis of communication systems, as well as electronic circuit design and hardware and firmware development for embedded systems, integrating simulation, programming, and experimental validation tools.",
     "My final-year project proposal has been approved, and I hold the institutional certification from UTN that authorizes me to undertake Supervised Professional Internships (PPS)."
   ]
 ];
