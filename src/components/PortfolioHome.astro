@@ -20,7 +20,7 @@ const alternate=base+(en?'/':'/en/');
     <link rel="alternate" hreflang="en" href={new URL(base+'/en/',Astro.site)}/>
   </Fragment>
   <header class="header"><div class="container nav">
-    <a class="logo" href="#home"><span class="logo-square">NF</span> Fontana</a>
+    <a class="logo" href="#home" aria-label={t('NF · Ir al inicio','NF · Go to home')}><span class="logo-square">NF</span></a>
     <nav aria-label={t('Navegación principal','Main navigation')}>{ids.map((id,k)=><a href={'#'+id}>{labels[k]}</a>)}</nav>
     <a id="language" href={alternate} lang={en?'es':'en'} hreflang={en?'es':'en'}>{en?'Español':'English'}</a>
   </div></header>

@@ -4,20 +4,34 @@ lang: en
 alternatePath: proyectos/cobertura-lte/
 repository: https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis
 title: Cellular Network Planning and Coverage Analysis
-description: An automated workflow for acquiring, processing and mapping LTE measurements using optical character recognition, a database and radio parameter analysis.
+description: Academic planning and design of a rural cellular base station, including site selection, infrastructure requirements, backhaul link assessment, and radio coverage analysis in the 900 MHz and 1900 MHz bands.
 ---
 
-## Problem and method
+## Cellular site planning in La Picada
+
+The Communications II integrative assignment (Electronic Engineering, UTN-FRP) calls for the design of a rural base station in La Picada, Entre Ríos, near the intersection of Routes 10 and 12.
+
+The scope includes surveying and justifying the site, specifying the required infrastructure, selecting the tower type and height, and determining antenna placement. Two backhaul alternatives are to be compared before selecting a link: **Acceso Norte – La Picada (17 km)** and **La Loma – La Picada (13 km)**.
+
+The assignment calls for coverage simulation in Xirio Online at 900 and 1900 MHz, evaluation of radio parameters and design adjustments to optimize rural coverage.
+
+**Technical design documentation in preparation**
+
+## Automated LTE Measurement Acquisition and Geographic Analysis System
+
+As a complementary Communications II assignment, I developed the measurement system described below. The results in this section are from the LTE survey.
+
+### Problem and method
 
 Mobile Communications, UTN Facultad Regional Paraná, 2026. Nicolás Nahuel Fontana recorded the serving cell and its parameters along field routes. The assignment specified G-NetTrack Lite for Android. On iOS, Field Test supplied diagnostic readings and an automated workflow paired screenshots with the location of each observation.
 
-## Acquisition architecture
+### Acquisition architecture
 
 ![Data path from iPhone to Worldmap and MATLAB](../../../assets/lte/architecture-en.svg)
 
 The bot receives the screenshot followed by its location. Node-RED prepares the image, runs Tesseract, structures the fields as JSON and pairs them with the coordinates before preparing and inserting the SQL record. A storage acknowledgement completes acquisition. Worldmap and MATLAB then use the stored observations for mapping and analysis.
 
-## Radio parameters
+### Radio parameters
 
 | Field | Interpretation |
 |---|---|
@@ -31,19 +45,19 @@ The bot receives the screenshot followed by its location. Node-RED prepares the 
 | Latitude / Longitude | Measurement coordinates |
 | Timestamp | Acquisition date and time |
 
-## Processing and queries
+### Processing and queries
 
 SQLite supports record and distinct-cell counts, statistics grouped by Cell ID, RSRP extremes and signal classification. Comparing successive identifiers in time selects candidate transitions. The appendix figures show the implemented flows.
 
-## Coverage and time series
+### Coverage and time series
 
 The survey identified 17 Cell IDs. Figure 1 of the report tracks received power over time by cell. Figure 2 groups readings by signal level. The observations are discrete and their distribution depends on the route and sampling times.
 
-### Spatial representation
+#### Spatial representation
 
 Figures 3–6 in the original report relate the samples to a reference station. Distances below describe separation from that reference point.
 
-## Serving-cell changes
+### Serving-cell changes
 
 Figures 7–11 identify four segments between the last source sample and first destination sample on 26 October 2026. The signalling needed to distinguish handover from cell reselection is unavailable. The exact transition point between observations is unknown.
 
@@ -54,7 +68,7 @@ Figures 7–11 identify four segments between the last source sample and first d
 | 9 | 06:05:02 · 17933064 · −94 | 06:06:11 · 17933062 · −92 |
 | 10 | 06:26:28 · 17933057 · −74 | 06:27:19 · 17933063 · −89 |
 
-## Results and limitations
+### Results and limitations
 
 Within the **800 m** analysis radius, **five** readings exceeded −75 dBm. The strongest was **−71 dBm at 308.7 m** and the weakest **−113 dBm at 494.7 m** from the reference station. The circle defines the geographic query. The mapping from Cell IDs to physical sites remains unverified.
 

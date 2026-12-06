@@ -2,11 +2,11 @@
 
 [Español](README.md) · [English](README.en.md)
 
-I am an advanced Electronic Engineering student at UTN Facultad Regional Paraná, with expected graduation in 2027.
+I am an advanced Electronic Engineering student at the Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP), and expect to graduate in 2027.
 
-My work focuses on telecommunications, data networks, wireless communications and electronic systems. My projects combine field surveys, design, simulation and implementation across optical networks and digital systems.
+My studies and professional interests focus on telecommunications and embedded electronic systems. In telecommunications, I am interested in the design, planning and analysis of communication systems, including RF links, access networks and transmission infrastructure. In electronics, I focus on circuit design, microcontroller programming and the development of embedded systems for communications.
 
-My final project proposal has been approved, and I hold institutional authorization to undertake supervised professional practice (PPS).
+My final-year project proposal has been approved, and I hold the institutional certification from UTN that authorizes me to undertake Supervised Professional Internships (PPS).
 
 [Portfolio](https://nicolasfontana-creator.github.io/engineering-portfolio/en/) · [GitHub](https://github.com/NicolasFontana-creator)
 
@@ -17,8 +17,7 @@ My final project proposal has been approved, and I hold institutional authorizat
 | FTTH/GPON access network design | Academic design | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/ftth-gpon/) · [GitHub](https://github.com/NicolasFontana-creator/ftth-gpon-network-design) |
 | Microwave radio link design | Academic design | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/microwave-radio-link/) · [GitHub](https://github.com/NicolasFontana-creator/microwave-radio-link-design) |
 | LoRaWAN IoT infrastructure | Functional software | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lorawan-iot-infrastructure/) · [GitHub](https://github.com/NicolasFontana-creator/lorawan-iot-infrastructure) |
-| Cellular Network Planning and Coverage Analysis | Field measurements and implemented automation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lte-coverage/) · [GitHub](https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis) |
-| Satellite LoRa gateway | In development | — |
+| Cellular Network Planning and Coverage Analysis | Academic design — Documentation in preparation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/lte-coverage/) · [GitHub](https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis) |
 | CanSat communications system | Academic design | — |
 | Multi-site enterprise network design | Academic simulation | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/projects/enterprise-lan/) · [GitHub](https://github.com/NicolasFontana-creator/enterprise-lan-network-design) |
 | FIR/IIR filtering for ECG signals | Coursework | [Overview](https://nicolasfontana-creator.github.io/engineering-portfolio/en/coursework/ecg-filtering/) · [GitHub](https://github.com/NicolasFontana-creator/electronic-engineering-coursework) |

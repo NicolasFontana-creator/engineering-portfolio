@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   {image && <Image src={image} width={540} alt="" class="thumbnail" loading="lazy" />}
   <span class="eyebrow">{p.area[i]}</span>
   <h3>{p.name[i]}</h3><p>{p.description[i]}</p>
-  <div class="tags">{p.technologies.map(t => <span>{t}</span>)}</div>
+  <div class="tags">{p.technologies.map(t => <span>{Array.isArray(t) ? t[i] : t}</span>)}</div>
   <small>{p.status[i]}</small>
   <div class="card-footer">
     {p.page[i] && <a href={base+'/'+p.page[i]} aria-label={(i ? 'Read about ' : 'Ver ficha de ')+p.name[i]}>{i ? 'Project details' : 'Ficha técnica'} →</a>}
