@@ -1,4 +1,4 @@
-export const projects = [
+const catalog = [
   {
     "name": [
       "Diseño de red FTTH/GPON",
@@ -93,32 +93,36 @@ export const projects = [
       "Cellular Network Planning and Coverage Analysis"
     ],
     "area": [
-      "Redes móviles",
-      "Mobile networks"
+      "Redes Móviles",
+      "Mobile Networks"
     ],
     "description": [
-      "Desarrollo de una solución automatizada para la adquisición, procesamiento y representación geográfica de mediciones LTE, integrando herramientas de reconocimiento óptico de caracteres, bases de datos y análisis de parámetros radioeléctricos.",
-      "An automated workflow for acquiring, processing and mapping LTE measurements using optical character recognition, a database and radio parameter analysis."
+      "Diseño y planificación de una estación base de telefonía móvil en un entorno rural, incluyendo selección del emplazamiento, infraestructura del sitio, evaluación de enlaces de transporte y análisis de cobertura radioeléctrica en las bandas de 900 y 1900 MHz.",
+      "Academic planning and design of a rural cellular base station, including site selection, infrastructure requirements, backhaul link assessment, and radio coverage analysis in the 900 MHz and 1900 MHz bands."
     ],
     "status": [
-      "Mediciones de campo y automatización implementada",
-      "Field measurements and implemented automation"
+      "Diseño académico — Documentación en preparación",
+      "Academic design — Documentation in preparation"
     ],
     "technologies": [
-      "LTE",
-      "Node-RED",
-      "Telegram",
-      "Tesseract OCR",
-      "SQLite",
-      "MATLAB",
-      "GIS"
+      "GSM-900",
+      "1900 MHz",
+      "Xirio Online",
+      [
+        "Radioenlaces",
+        "Backhaul"
+      ],
+      [
+        "Planificación RF",
+        "RF planning"
+      ]
     ],
     "page": [
       "proyectos/cobertura-lte/",
       "en/projects/lte-coverage/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis",
-    "image": "lte/rsrp-es.svg"
+    "image": ""
   },
   {
     "name": [
@@ -147,7 +151,8 @@ export const projects = [
       ""
     ],
     "repository": "",
-    "image": ""
+    "image": "",
+    "visible": false
   },
   {
     "name": [
@@ -207,6 +212,8 @@ export const projects = [
     "image": "tdiii/topologia.webp"
   }
 ];
+export const projects = catalog.filter(project => project.visible !== false);
+
 export const coursework = [
   {
     "name": [
@@ -272,14 +279,14 @@ export const coursework = [
 ];
 export const profile = [
   [
-    "Soy estudiante avanzado de Ingeniería Electrónica en la UTN Facultad Regional Paraná, con graduación estimada en 2027.",
-    "Mi formación se orienta a las telecomunicaciones, las redes de datos, las comunicaciones inalámbricas y los sistemas electrónicos. En mis proyectos combino relevamientos, diseño, simulación e implementación para estudiar desde redes ópticas hasta sistemas digitales.",
-    "Cuento con el anteproyecto de Proyecto Final aprobado y la certificación institucional que me habilita a realizar las Prácticas Profesionales Supervisadas (PPS)."
+    "Soy estudiante avanzado de Ingeniería Electrónica en la Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP), con graduación estimada en 2027.",
+    "Mi formación y mis intereses profesionales se orientan principalmente a dos áreas: las telecomunicaciones y los sistemas electrónicos embebidos. En telecomunicaciones, me interesa el diseño, la planificación y el análisis de sistemas de comunicación, incluyendo enlaces radioeléctricos, redes de acceso e infraestructura de transmisión. En electrónica, me enfoco en el diseño de circuitos, la programación de microcontroladores y el desarrollo de sistemas embebidos aplicados a las comunicaciones.",
+    "Cuento con el anteproyecto de mi Proyecto Final de carrera aprobado y con la certificación institucional de la UTN que me habilita para realizar las Prácticas Profesionales Supervisadas (PPS)."
   ],
   [
-    "I am an advanced Electronic Engineering student at UTN Facultad Regional Paraná, with expected graduation in 2027.",
-    "My work focuses on telecommunications, data networks, wireless communications and electronic systems. My projects combine field surveys, design, simulation and implementation across optical networks and digital systems.",
-    "My final project proposal has been approved, and I hold institutional authorization to undertake supervised professional practice (PPS)."
+    "I am an advanced Electronic Engineering student at the Universidad Tecnológica Nacional, Facultad Regional Paraná (UTN-FRP), and expect to graduate in 2027.",
+    "My studies and professional interests focus on telecommunications and embedded electronic systems. In telecommunications, I am interested in the design, planning and analysis of communication systems, including RF links, access networks and transmission infrastructure. In electronics, I focus on circuit design, microcontroller programming and the development of embedded systems for communications.",
+    "My final-year project proposal has been approved, and I hold the institutional certification from UTN that authorizes me to undertake Supervised Professional Internships (PPS)."
   ]
 ];
 export const skills = [
