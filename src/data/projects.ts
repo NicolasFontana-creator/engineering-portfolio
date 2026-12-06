@@ -277,6 +277,36 @@ export const coursework = [
     ],
     "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/digital-techniques-iii/rs485-distributed-control-system",
     "image": "rs485/prototype.webp"
+  },
+  {
+    "name": [
+      "Electrónica de Potencia",
+      "Power Electronics"
+    ],
+    "area": [
+      "Asignatura · 2024",
+      "Course · 2024"
+    ],
+    "description": [
+      "Cuatro trabajos de 2024 recorren el control por tiristores, la regulación conmutada y la conversión DC–AC. El grupo dimensionó componentes, comparó topologías y contrastó los modelos con formas de onda de laboratorio.",
+      "Four assignments from 2024 cover thyristor control, switching regulation and DC–AC conversion. The team sized components, compared topologies and examined how circuit models compare with laboratory waveforms."
+    ],
+    "status": [
+      "Cuatro trabajos prácticos",
+      "Four lab projects"
+    ],
+    "technologies": [
+      "SCR",
+      "TRIAC",
+      "Buck",
+      "SPWM"
+    ],
+    "page": [
+      "trabajos-universitarios/electronica-de-potencia/",
+      "en/coursework/power-electronics/"
+    ],
+    "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/power-electronics",
+    "image": "power/dc-dc-buck-converter/lc-filter.webp"
   }
 ];
 export const profile = [

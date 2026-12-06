@@ -1,0 +1,26 @@
+---
+import ProjectDetail from '../layouts/ProjectDetail.astro';
+import ProjectCard from './ProjectCard.astro';
+import { powerLabs } from '../data/powerElectronics';
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const description = en
+  ? 'Four laboratory projects on power conversion, circuit design and waveform analysis.'
+  : 'Cuatro trabajos de laboratorio sobre conversión de potencia, diseño de circuitos y análisis de formas de onda.';
+const frontmatter = {
+  lang, title: en ? 'Power Electronics' : 'Electrónica de Potencia',
+  description, collection: 'coursework' as const,
+  alternatePath: en ? 'trabajos-universitarios/electronica-de-potencia/' : 'en/coursework/power-electronics/',
+  repository: 'https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/power-electronics/' + (en ? 'README.en.md' : 'README.md')
+};
+---
+<ProjectDetail {frontmatter}>
+  <p>Nicolás Fontana · Matías Masat · UTN Facultad Regional Paraná · 2024</p>
+  <p>{description} {en ? 'The team sized semiconductors and passive components, designed PCBs and compared calculated behaviour with oscilloscope measurements.' : 'El grupo dimensionó semiconductores y componentes pasivos, diseñó placas y contrastó los cálculos con mediciones de osciloscopio.'}</p>
+  <h2>{en ? 'Laboratory projects' : 'Trabajos prácticos'}</h2>
+  <div class="labs">{powerLabs.map(project => <ProjectCard {project} language={en ? 1 : 0} />)}</div>
+</ProjectDetail>
+<style>
+  .labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+</style>
