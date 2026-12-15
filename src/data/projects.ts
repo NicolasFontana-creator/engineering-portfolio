@@ -307,6 +307,35 @@ export const coursework = [
     ],
     "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/power-electronics",
     "image": "power/dc-dc-buck-converter/lc-filter.webp"
+  },
+  {
+    "name": [
+      "Sistemas de Televisión",
+      "Television Systems"
+    ],
+    "area": [
+      "Asignatura · 2026",
+      "Course · 2026"
+    ],
+    "description": [
+      "¿Cómo llega un programa desde la cabecera o el transmisor hasta la pantalla? El trabajo compara tres medios de distribución y relaciona los diagramas de red con fotografías de la planta externa de Paraná.",
+      "How does a programme reach the screen from a headend or transmitter? This study compares three distribution media and relates network diagrams to photographs of outside plant in Paraná."
+    ],
+    "status": [
+      "Trabajo Final Integrador",
+      "Final integrative project"
+    ],
+    "technologies": [
+      "HFC",
+      "DVB-S2",
+      "ISDB-Tb"
+    ],
+    "page": [
+      "trabajos-universitarios/sistemas-de-television/",
+      "en/coursework/television-systems/"
+    ],
+    "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/television-systems",
+    "image": "television/taps.webp"
   }
 ];
 export const profile = [
