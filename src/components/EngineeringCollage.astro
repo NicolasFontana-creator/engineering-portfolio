@@ -2,34 +2,37 @@
 import { Image } from 'astro:assets';
 import pcb from '../assets/power/mig-mag-wire-feed-controller/pcb.webp';
 import plant from '../assets/television/cabinet.webp';
-import scope from '../assets/rs485/enable.webp';
+import dashboard from '../assets/lorawan/grafana-radio.webp';
+interface Props { lang: 'es' | 'en' }
+const en = Astro.props.lang === 'en';
 ---
 
-<div class="collage" aria-hidden="true">
+<div class="collage">
   <div class="tile board">
     <Image
       src={pcb}
-      alt=""
+      alt={en ? 'PCB of the MIG/MAG wire feed speed controller' : 'PCB del regulador de velocidad de alambre MIG/MAG'}
       widths={[500, 800, 972]}
       sizes="(max-width: 800px) 92vw, 46vw"
       loading="eager"
       fetchpriority="high"
     />
-    <span>PCB</span>
+    <span>{en ? 'Electronic Design' : 'Diseño Electrónico'}</span>
   </div>
   <div class="tile plant">
-    <Image src={plant} alt="" width={520} loading="eager" />
-    <span>CATV</span>
+    <Image src={plant} alt={en ? 'Pole-mounted cabinet on the CATV network in Paraná' : 'Gabinete en poste de la red CATV de Paraná'} width={520} loading="eager" />
+    <span>{en ? 'Telecommunications' : 'Telecomunicaciones'}</span>
   </div>
-  <div class="tile scope">
-    <Image src={scope} alt="" width={600} loading="eager" />
-    <span>RS-485</span>
+  <div class="tile dashboard">
+    <Image src={dashboard} alt={en ? 'Historical Grafana snapshot of LoRaWAN RSSI gauges' : 'Captura histórica de los indicadores de RSSI de LoRaWAN en Grafana'} width={960} loading="eager" />
+    <span>{en ? 'Embedded & IoT Systems' : 'Sistemas Embebidos e IoT'}</span>
   </div>
 </div>
 <style>
   .collage {
     position: relative;
-    aspect-ratio: 1.53;
+    aspect-ratio: 1.29;
+    container-type: inline-size;
     isolation: isolate;
   }
   .collage:before {
@@ -45,7 +48,7 @@ import scope from '../assets/rs485/enable.webp';
     border-radius: 1.1rem;
     transform: skewX(-12deg);
     background: #0c2338;
-    box-shadow: 0 0 0 1px #517f96;
+    box-shadow: 0 0 0 1px #58dbe6;
   }
   .tile:after {
     content: '';
@@ -56,46 +59,53 @@ import scope from '../assets/rs485/enable.webp';
     border-radius: inherit;
   }
   .tile img {
-    width: 118%;
+    width: 124%;
     max-width: none;
     height: 100%;
-    margin-left: -9%;
+    margin-left: -12%;
     object-fit: cover;
     transform: skewX(12deg);
   }
   .board {
-    inset: 1% 4% 49% 10%;
+    inset: 1% 4% 50% 10%;
   }
   .board img {
-    transform: skewX(12deg) rotate(-11deg) scale(1.17);
+    transform: skewX(12deg) rotate(-6deg) scale(1.22);
     object-position: 50% 38%;
   }
   .plant {
-    inset: 55% 54% 0 3%;
+    inset: 54% 54% 0 4%;
   }
-  .scope {
-    inset: 55% 10% 0 49%;
+  .dashboard {
+    inset: 54% 8% 0 49%;
   }
-  .scope img {
-    object-position: left;
-    transform-origin: 22% 42%;
-    transform: skewX(12deg) scale(1.49);
+  .dashboard img {
+    height: 100%;
+    object-position: 50% 74%;
+    transform-origin: 50% 100%;
+    transform: skewX(12deg) translate(7%, -12%) scale(1.75);
   }
   .tile span {
     position: absolute;
     z-index: 1;
-    left: 7%;
-    bottom: 8%;
-    font: 600 clamp(0.64rem, 1vw, 0.8rem) var(--mono);
-    letter-spacing: 0.06em;
-    background: #06131ee6;
-    color: var(--accent);
-    border: 1px solid #438a9f;
-    padding: 0.18rem 0.55rem;
-    border-radius: 5px;
+    left: 5%;
+    bottom: 5%;
+    max-width: 90%;
+    padding: 0.32em 0.55em;
+    font-weight: 600;
+    font-size: clamp(0.72rem, 2.55cqw, 1rem);
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    background: #06131ef5;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
     transform: skewX(12deg);
   }
-  .board span {
-    left: 4%;
+  @container (max-width: 440px) {
+    .tile { transform: skewX(-6deg); }
+    .tile img, .tile span { transform: skewX(6deg); }
+    .dashboard img { transform: skewX(6deg) translate(5%, -18%) scale(1.8); }
+    .tile span { font-size: clamp(.66rem, 3cqw, .8rem); padding-inline: .28em; }
   }
 </style>
