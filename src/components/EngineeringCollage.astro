@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import pcb from '../assets/power/mig-mag-wire-feed-controller/pcb.webp';
+import plant from '../assets/television/cabinet.webp';
+import scope from '../assets/rs485/enable.webp';
+---
+
+<div class="collage" aria-hidden="true">
+  <div class="tile board">
+    <Image
+      src={pcb}
+      alt=""
+      widths={[500, 800, 972]}
+      sizes="(max-width: 800px) 92vw, 46vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <span>PCB</span>
+  </div>
+  <div class="tile plant">
+    <Image src={plant} alt="" width={520} loading="eager" />
+    <span>CATV</span>
+  </div>
+  <div class="tile scope">
+    <Image src={scope} alt="" width={600} loading="eager" />
+    <span>RS-485</span>
+  </div>
+</div>
+<style>
+  .collage {
+    position: relative;
+    aspect-ratio: 1.53;
+    isolation: isolate;
+  }
+  .collage:before {
+    content: '';
+    position: absolute;
+    inset: -5% -2%;
+    background: radial-gradient(#40789e 1px, transparent 1.3px) 0 0/16px 16px;
+    mask-image: linear-gradient(130deg, #000, transparent 74%);
+  }
+  .tile {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    transform: skewX(-12deg);
+    background: #0c2338;
+    box-shadow: 0 0 0 1px #517f96;
+  }
+  .tile:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(25deg, #061729a1, transparent 44%);
+    border: 1px solid #85f9fe66;
+    border-radius: inherit;
+  }
+  .tile img {
+    width: 118%;
+    max-width: none;
+    height: 100%;
+    margin-left: -9%;
+    object-fit: cover;
+    transform: skewX(12deg);
+  }
+  .board {
+    inset: 1% 4% 49% 10%;
+  }
+  .board img {
+    transform: skewX(12deg) rotate(-11deg) scale(1.17);
+    object-position: 50% 38%;
+  }
+  .plant {
+    inset: 55% 54% 0 3%;
+  }
+  .scope {
+    inset: 55% 10% 0 49%;
+  }
+  .scope img {
+    object-position: left;
+    transform-origin: 22% 42%;
+    transform: skewX(12deg) scale(1.49);
+  }
+  .tile span {
+    position: absolute;
+    z-index: 1;
+    left: 7%;
+    bottom: 8%;
+    font: 600 clamp(0.64rem, 1vw, 0.8rem) var(--mono);
+    letter-spacing: 0.06em;
+    background: #06131ee6;
+    color: var(--accent);
+    border: 1px solid #438a9f;
+    padding: 0.18rem 0.55rem;
+    border-radius: 5px;
+    transform: skewX(12deg);
+  }
+  .board span {
+    left: 4%;
+  }
+</style>

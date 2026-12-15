@@ -17,10 +17,7 @@ const frontmatter = {
 ---
 <ProjectDetail {frontmatter}>
   <p>Nicolás Fontana · Matías Masat · UTN Facultad Regional Paraná · 2024</p>
-  <p>{description} {en ? 'The team sized semiconductors and passive components, designed PCBs and compared calculated behaviour with oscilloscope measurements.' : 'El grupo dimensionó semiconductores y componentes pasivos, diseñó placas y contrastó los cálculos con mediciones de osciloscopio.'}</p>
+  <p>{en ? 'The team sized semiconductors and passive components, designed PCBs and compared calculated behaviour with oscilloscope measurements.' : 'El grupo dimensionó semiconductores y componentes pasivos, diseñó placas y contrastó los cálculos con mediciones de osciloscopio.'}</p>
   <h2>{en ? 'Laboratory projects' : 'Trabajos prácticos'}</h2>
   <div class="labs">{powerLabs.map(project => <ProjectCard {project} language={en ? 1 : 0} />)}</div>
 </ProjectDetail>
-<style>
-  .labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
-</style>

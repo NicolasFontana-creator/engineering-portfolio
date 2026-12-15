@@ -1,0 +1,29 @@
+---
+import ProjectDetail from '../layouts/ProjectDetail.astro';
+import ProjectCard from './ProjectCard.astro';
+import { courses } from '../data/courses';
+interface Props {
+  lang: 'es' | 'en';
+}
+const { lang } = Astro.props;
+const { subject, works, year } = courses[0];
+const i = Number(lang === 'en');
+const frontmatter = {
+  lang,
+  title: subject.name[i],
+  description: subject.description[i],
+  alternatePath: subject.page[1 - i],
+  repository: subject.repository,
+  collection: 'coursework' as const,
+};
+---
+
+<ProjectDetail {frontmatter}>
+  <p>Nicolás Fontana · Nicolás Molo · Malena Silvestre · UTN Facultad Regional Paraná · {year}</p>
+  <h2>{i ? 'Assignments' : 'Trabajos prácticos'}</h2>
+  <div class="labs">
+    {works.map((project) => (
+      <ProjectCard {project} language={i} />
+    ))}
+  </div>
+</ProjectDetail>

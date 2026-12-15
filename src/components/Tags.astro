@@ -1,0 +1,14 @@
+---
+import type { Project } from '../data/projects';
+interface Props {
+  project: Project;
+  language: number;
+}
+const { project, language } = Astro.props;
+---
+
+<div class="tags">
+  {project.technologies.map((t) => (
+    <span>{Array.isArray(t) ? t[language] : t}</span>
+  ))}
+</div>
