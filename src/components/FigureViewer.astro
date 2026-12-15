@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  en: boolean;
+}
+const { en } = Astro.props;
+---
+
+<dialog aria-label={en ? 'Figure viewer' : 'Visor de figuras'} data-open={en ? 'Enlarge' : 'Ampliar'}>
+  <div class="toolbar">
+    <button type="button" aria-pressed="false">
+      Zoom 200%
+    </button>
+    <button type="button">
+      {en ? 'Close' : 'Cerrar'}
+      <Icon name="close" />
+    </button>
+  </div>
+  <div
+    class="viewport"
+    tabindex="0"
+    role="region"
+    aria-label={en ? 'Enlarged image' : 'Imagen ampliada'}
+  ></div>
+</dialog>
+<script>
+  const viewer = document.querySelector('dialog')!;
+  const viewport = viewer.querySelector<HTMLDivElement>('.viewport')!;
+  const [zoom, close] = viewer.querySelectorAll('button');
+  for (const image of document.querySelectorAll<HTMLImageElement>('.prose img, .overview img')) {
+    if (image.closest('a,button,.project-card')) continue;
+    const button = document.createElement('button');
+    button.className = 'expand';
+    button.setAttribute('aria-label', viewer.dataset.open + ' · ' + image.alt);
+    button.setAttribute('aria-haspopup', 'dialog');
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', () => {
+      viewport.replaceChildren(image.cloneNode());
+      zoom.setAttribute('aria-pressed', 'false');
+      viewer.showModal();
+      close.focus();
+      viewport.scrollTo(0, 0);
+    });
+  }
+  zoom.addEventListener('click', () => {
+    zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
+    viewport.focus();
+  });
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => viewport.replaceChildren());
+</script>
+<style>
+  dialog {
+    width: min(96vw, 1600px);
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  dialog::backdrop {
+    background: #020711ee;
+  }
+  :global(body:has(dialog[open])) {
+    overflow: hidden;
+  }
+  .toolbar,
+  .toolbar button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .toolbar {
+    justify-content: flex-end;
+    padding: 0.65rem;
+  }
+  .toolbar button {
+    padding: 0.55rem 0.9rem;
+  }
+  button[aria-pressed='true'] {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  .viewport {
+    overflow: auto;
+    max-height: calc(96dvh - 5rem);
+  }
+  .viewport:focus-visible {
+    outline-offset: -3px;
+  }
+  .viewport :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: calc(95dvh - 5rem);
+    object-fit: contain;
+  }
+  dialog:has([aria-pressed='true']) .viewport :global(img) {
+    width: 200%;
+    max-height: none;
+    max-width: none;
+  }
+</style>

@@ -1,0 +1,237 @@
+.detail {
+  max-width: 1040px;
+  padding-block: 2.5rem 4rem;
+}
+.with-index {
+  max-width: 1264px;
+  display: grid;
+  grid-template-columns: clamp(230px, 21vw, 280px) minmax(0, 1fr);
+  gap: clamp(1.6rem, 3.5vw, 3.5rem);
+  align-items: start;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.65rem;
+}
+.detail h1 {
+  font-size: clamp(1.9rem, 3.5vw, 3.25rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  margin: 0.65rem 0 0.85rem;
+}
+.abstract {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  max-width: 76ch;
+}
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 1.2rem 0 1.8rem;
+}
+.overview,
+.prose p:has(> img),
+.prose p:has(> .expand) {
+  border: 1px solid #355069;
+  border-radius: 14px;
+  background: #0e1c2e;
+  margin: 1.6rem 0;
+  overflow: hidden;
+}
+.overview img,
+.prose p img {
+  width: auto;
+  height: auto;
+  margin: auto;
+  max-height: 640px;
+  object-fit: contain;
+}
+.expand {
+  position: relative;
+  display: block;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+  background: transparent;
+  border: none;
+}
+.expand:after {
+  content: '⤢';
+  position: absolute;
+  right: 0.55rem;
+  top: 0.55rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  width: 2.1rem;
+  border: 1px solid #5786a4;
+  border-radius: 8px;
+  background: #081728ec;
+  color: var(--accent);
+}
+.expand:focus-visible {
+  outline-offset: -3px;
+}
+.expand:hover:after {
+  background: var(--accent);
+  color: var(--bg);
+}
+.prose {
+  font-size: 1rem;
+  line-height: 1.78;
+}
+.prose > p,
+.prose > ul,
+.prose > ol {
+  color: #c6d5e6;
+  margin: 1.15rem 0;
+}
+.prose > p:not(:has(img)) {
+  max-width: 85ch;
+}
+.prose > p:has(> em:only-child) {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.prose > h2 {
+  margin: 2.5rem 0 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+}
+.prose > h2:before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 0.85em;
+  border-radius: 4px;
+  background: var(--accent);
+  margin-right: 0.6rem;
+}
+.prose > h3 {
+  margin: 2rem 0 0.8rem;
+  color: #cae2ff;
+}
+.prose strong {
+  color: var(--text);
+}
+.prose :is(ul, ol) {
+  padding-left: 1.6rem;
+}
+.prose li + li {
+  margin-top: 0.6rem;
+}
+.prose li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.prose :is(p, li, td, th) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.prose :is(p, li, td, th) a:hover {
+  color: white;
+}
+.prose code,
+.prose pre,
+.prose .equation,
+.prose math[display='block'] {
+  font: 0.92em/1.65 var(--mono);
+  background: #0b2236;
+  color: #afe8ff;
+  border-radius: 5px;
+  padding: 0.12em 0.35em;
+  overflow-wrap: anywhere;
+}
+.prose pre,
+.prose .equation,
+.prose math[display='block'],
+.prose blockquote,
+.prose > p:has(> strong:only-child):not(:has(img)) {
+  padding: 1rem 1.2rem;
+  border-left: 3px solid var(--teal);
+  background: var(--panel);
+  margin: 1.35rem 0;
+  border-radius: 0 10px 10px 0;
+}
+.prose pre,
+.prose .equation,
+.prose math[display='block'] {
+  overflow: auto;
+}
+.table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  margin: 1.6rem 0;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.915rem;
+  line-height: 1.54;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+}
+.prose th,
+.prose td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+.prose td {
+  border-top: 1px solid var(--line);
+  color: #d2dfef;
+}
+.prose th {
+  background: #1a3149;
+  color: #abf1fd;
+}
+.prose tr:nth-child(even) {
+  background: #121f32;
+}
+.prose tr:hover {
+  background: #182a40;
+}
+.detail .actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+  margin-top: 2.5rem;
+}
+.labs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--gap);
+}
+@media (max-width: 960px) {
+  .expand:after {
+    position: static;
+    display: block;
+    margin: 0.35rem auto;
+    font-size: 1.1rem;
+    line-height: 1.4;
+  }
+  .detail {
+    display: block;
+    padding-block: 0.7rem 2.5rem;
+  }
+  .crumbs {
+    margin: 0.9rem 0 1.35rem;
+  }
+  .with-index :is(#overview, h2, h3) {
+    scroll-margin-top: 4.4rem;
+  }
+  .prose td,
+  .prose th {
+    padding: 0.7rem;
+  }
+}

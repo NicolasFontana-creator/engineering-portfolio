@@ -1,4 +1,19 @@
-const catalog = [
+export interface Project {
+  name: string[];
+  area: string[];
+  description: string[];
+  status: string[];
+  technologies: (string | string[])[];
+  page: string[];
+  repository: string;
+  image: string;
+  visible?: boolean;
+  year?: string;
+  art?: 'fiber' | 'microwave' | 'cansat' | 'lan' | 'cellular';
+  overview?: boolean;
+}
+
+const catalog: Project[] = [
   {
     "name": [
       "Diseño de red FTTH/GPON",
@@ -25,6 +40,9 @@ const catalog = [
       "en/projects/ftth-gpon/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/ftth-gpon-network-design",
+    "year": "2026",
+    "overview": true,
+    "art": "fiber",
     "image": "ftth/arquitectura.svg"
   },
   {
@@ -53,6 +71,9 @@ const catalog = [
       "en/projects/microwave-radio-link/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/microwave-radio-link-design",
+    "year": "2026",
+    "overview": true,
+    "art": "microwave",
     "image": "microondas/balance-rf.svg"
   },
   {
@@ -85,6 +106,7 @@ const catalog = [
       "en/projects/lorawan-iot-infrastructure/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/lorawan-iot-infrastructure",
+    "overview": true,
     "image": "lorawan/grafana-temperatura.webp"
   },
   {
@@ -122,6 +144,8 @@ const catalog = [
       "en/projects/lte-coverage/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/cellular-network-coverage-analysis",
+    "year": "LTE · 2026",
+    "art": "cellular",
     "image": ""
   },
   {
@@ -182,6 +206,8 @@ const catalog = [
       "en/projects/cansat-ground-station/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/cansat-ground-station-design",
+    "year": "2026–2027",
+    "art": "cansat",
     "image": "cansat/margin.webp"
   },
   {
@@ -211,12 +237,14 @@ const catalog = [
       "en/projects/enterprise-lan/"
     ],
     "repository": "https://github.com/NicolasFontana-creator/enterprise-lan-network-design",
+    "year": "2026",
+    "art": "lan",
     "image": "tdiii/topologia.webp"
   }
 ];
 export const projects = catalog.filter(project => project.visible !== false);
 
-export const coursework = [
+export const digitalLabs = [
   {
     "name": [
       "Filtros FIR/IIR para señales ECG",
@@ -277,6 +305,18 @@ export const coursework = [
     ],
     "repository": "https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/digital-techniques-iii/rs485-distributed-control-system",
     "image": "rs485/prototype.webp"
+  },
+];
+export const coursework = [
+  {
+    name: digitalLabs[0].area,
+    area: ['Asignatura · 2026','Course · 2026'],
+    description: ['Filtros FIR/IIR para señales ECG y control distribuido mediante RS-485 y ESP32.', 'FIR/IIR filtering for ECG signals and distributed control using RS-485 and ESP32.'],
+    status: ['Trabajos prácticos','Coursework'],
+    technologies: ['MATLAB', 'ESP32', 'RS-485'],
+    page: ['trabajos-universitarios/tecnicas-digitales-iii/', 'en/coursework/digital-techniques-iii/'],
+    repository: 'https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/digital-techniques-iii',
+    image: 'rs485/prototype.webp'
   },
   {
     "name": [
@@ -358,8 +398,8 @@ export const skills = [
     "FTTH/GPON · Optical fibre · Microwave · Mobile and wireless networks · Transport"
   ],
   [
-    "Redes e infraestructura",
-    "Networks and infrastructure",
+    "Redes y sistemas",
+    "Networks and systems",
     "TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualización",
     "TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualization"
   ],
@@ -370,10 +410,16 @@ export const skills = [
     "LoRaWAN · TTN · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse"
   ],
   [
-    "Electrónica y sistemas embebidos",
-    "Electronics and embedded systems",
-    "Microcontroladores · Interfaces · Sistemas digitales · Módulos RF",
-    "Microcontrollers · Interfaces · Digital systems · RF modules"
+    "Sistemas embebidos",
+    "Embedded systems",
+    "Microcontroladores · Firmware · Interfaces · Sistemas digitales · Módulos RF",
+    "Microcontrollers · Firmware · Interfaces · Digital systems · RF modules"
+  ],
+  [
+    "Diseño electrónico",
+    "Electronic design",
+    "Circuitos · PCB · KiCad · Simulación",
+    "Circuits · PCB · KiCad · Simulation"
   ],
   [
     "Procesamiento digital de señales",
@@ -382,10 +428,9 @@ export const skills = [
     "MATLAB · FIR/IIR · Signal analysis · Simulation"
   ],
   [
-    "Software y herramientas de ingeniería",
-    "Software and engineering tools",
+    "Software y datos",
+    "Software and data",
     "C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs",
     "C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs"
   ]
 ];
-export type Project = typeof projects[number];

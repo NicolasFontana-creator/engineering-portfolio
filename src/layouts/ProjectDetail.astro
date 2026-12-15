@@ -1,5 +1,14 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Contents from '../components/Contents.astro';
+import FigureViewer from '../components/FigureViewer.astro';
+import Tags from '../components/Tags.astro';
+import Icon from '../components/Icon.astro';
+import { projects, type Project } from '../data/projects';
+import { courses } from '../data/courses';
+import '../styles/documentation.css';
+
 interface Props {
   frontmatter: {
     title: string;
@@ -12,45 +21,95 @@ interface Props {
 }
 const { title, description, lang, alternatePath, repository, collection } = Astro.props.frontmatter;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const coursework = collection === 'coursework';
-const projects = `${base}/${lang === 'en' ? 'en/' : ''}#${coursework ? 'coursework' : 'projects'}`;
-const alternate = `${base}/${alternatePath}`;
-const english = lang === 'en';
-const backLabel = english ? '← Academic Coursework' : '← Trabajos Universitarios';
-const otherLang = english ? 'es' : 'en';
+const en = lang === 'en';
+const i = Number(en);
+const otherLang = en ? 'es' : 'en';
+const alternate = base + '/' + alternatePath;
+const section = collection || 'projects';
+const back = base + (en ? '/en/' : '/') + '#' + section;
+const backLabel = collection
+  ? en
+    ? 'Academic coursework'
+    : 'Trabajos universitarios'
+  : en
+    ? 'Projects'
+    : 'Proyectos';
+const matches = (item: Project) => item.page[1 - i] === alternatePath;
+const parent = courses.find((c) => c.works.some(matches));
+const course = courses.find((c) => matches(c.subject));
+const project: Project | undefined =
+  parent?.works.find(matches) ?? course?.subject ?? projects.find(matches);
+const year = parent?.year ?? course?.year ?? project?.year;
+const area = project?.area[i] || backLabel;
+
+// Read final heading IDs, including the hand-written anchors in the FTTH report.
+let body = await Astro.slots.render('default');
+const headings = [{ id: 'overview', label: en ? 'Overview' : 'Resumen' }];
+body = body.replace(/<h2(?: id="([^"]+)")?>(.*?)<\/h2>/g, (_, slug, label) => {
+  const id = slug || 'section-' + headings.length;
+  headings.push({ id, label: label.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&') });
+  return '<h2 id="' + id + '">' + label + '</h2>';
+});
+// Promote only a designated stand-alone architecture image. Keep captions and results in context.
+const lead = project?.overview ? body.match(/<p>(<img [^>]+>)<\/p>/) : null;
+if (lead) body = body.replace(lead[0], '');
+const tableLabel = en ? 'Data table' : 'Tabla de datos';
+body = body.replace(/<table>[\s\S]*?<\/table>/g, (table, offset, html) => {
+  if (/<div class="table-scroll"[^>]*>\s*$/.test(html.slice(0, offset))) return table;
+  return (
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="' +
+    tableLabel +
+    '">' +
+    table +
+    '</div>'
+  );
+});
 ---
-<BaseLayout title={`${title} | Engineering-Portfolio`} description={description} lang={lang}>
+
+<BaseLayout title={title + ' | Engineering-Portfolio'} {description} {lang}>
   <Fragment slot="head">
     <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" hreflang={otherLang} href={new URL(alternate, Astro.site)} />
   </Fragment>
-  <main class="container detail">
-    <nav class="detail-nav" aria-label={english ? 'Project navigation' : 'Navegación del proyecto'}>
-      <a href={projects}>{coursework ? backLabel : english ? '← Portfolio projects' : '← Proyectos seleccionados'}</a>
-      <a href={alternate} lang={otherLang} hreflang={otherLang}>{english ? 'Español' : 'English'}</a>
-    </nav>
-    <article>
+  <Header {lang} {alternate} {section} />
+  <main class:list={['container', 'detail', { 'with-index': !course }]}>
+    {!course && <Contents {headings} {en} {repository} />}
+    <article id="overview" tabindex="-1">
+      <nav class="crumbs" aria-label={en ? 'Breadcrumb' : 'Ubicación'}>
+        <a href={back}>← {backLabel}</a>
+        {parent && (
+          <>
+            <span>/</span>
+            <a href={base + '/' + parent.subject.page[i]}>{parent.subject.name[i]}</a>
+          </>
+        )}
+      </nav>
+      <div class="eyebrow">
+        {area}
+        {year && !area.includes(year) ? ' · ' + year : ''}
+      </div>
       <h1>{title}</h1>
-      <a href={repository}>{english ? 'View project on GitHub' : 'Ver proyecto en GitHub'}</a>
-      <slot />
+      <p class="abstract">{description}</p>
+      {project && (
+        <div class="metadata">
+          <Tags {project} language={i} />
+          <div class="status">{project.status[i]}</div>
+        </div>
+      )}
+      {lead && (
+        <figure class="overview" set:html={lead[1].replace('loading="lazy"', 'loading="eager"')} />
+      )}
+      <div class="prose" set:html={body} />
+      <div class="actions">
+        <a class="btn" href={back}>
+          ← {backLabel}
+        </a>
+        <a class="btn primary" href={repository}>
+          <Icon name="github" />
+          {en ? 'View on GitHub' : 'Ver en GitHub'} <Icon name="external" />
+        </a>
+      </div>
     </article>
-    <a href={projects}>{coursework ? backLabel : english ? '← Back to projects' : '← Volver a proyectos'}</a>
   </main>
+  {!course && <FigureViewer {en} />}
 </BaseLayout>
-
-<style>
-  .detail-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  .detail { max-width: 54rem; padding-block: 2rem 4rem; }
-  .detail h1 { font-size: clamp(2.1rem, 6vw, 3.7rem); }
-  article { margin-block: 3rem; }
-  .detail :global(a) { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
-  article :global(h2) { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 3rem; font-size: clamp(1.6rem, 4vw, 2.3rem); }
-  article :global(h3) { margin-top: 2rem; }
-  article :global(img) { display: block; width: auto; max-width: 100%; height: auto; margin: 1.5rem auto; }
-  article :global(.table-scroll) { max-width: 100%; overflow-x: auto; margin-block: 1.5rem; }
-  article :global(.table-scroll:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-  article :global(table) { border-collapse: collapse; }
-  article :global(th), article :global(td) { padding: .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-  article :global(th) { background: var(--panel); }
-  article :global(code) { overflow-wrap: anywhere; }
-</style>
