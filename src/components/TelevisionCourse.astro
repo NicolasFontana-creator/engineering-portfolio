@@ -1,14 +1,14 @@
 ---
 import ProjectDetail from '../layouts/ProjectDetail.astro';
 import ProjectCard from './ProjectCard.astro';
-import { televisionProject } from '../data/television';
+import { televisionWorks } from '../data/television';
 interface Props { lang: 'es' | 'en' }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const frontmatter = {
   lang,
   title: en ? 'Television Systems' : 'Sistemas de Televisión',
-  description: televisionProject.description[en ? 1 : 0],
+  description: televisionWorks.map(work => work.name[en ? 1 : 0]).join(' · '),
   collection: 'coursework' as const,
   alternatePath: en ? 'trabajos-universitarios/sistemas-de-television/' : 'en/coursework/television-systems/',
   repository: 'https://github.com/NicolasFontana-creator/electronic-engineering-coursework/tree/main/television-systems/' + (en ? 'README.en.md' : 'README.md')
@@ -16,6 +16,8 @@ const frontmatter = {
 ---
 <ProjectDetail {frontmatter}>
   <p>UTN Facultad Regional Paraná · {en ? 'Electronic Engineering' : 'Ingeniería Electrónica'} · 2026</p>
-  <h2>{en ? 'Final integrative project' : 'Trabajo Final Integrador'}</h2>
-  <ProjectCard project={televisionProject} language={en ? 1 : 0} />
+  <h2>{televisionWorks.length} {en ? 'assignments' : 'trabajos'}</h2>
+  {televisionWorks.map(project => (
+    <ProjectCard project={project} language={en ? 1 : 0} />
+  ))}
 </ProjectDetail>

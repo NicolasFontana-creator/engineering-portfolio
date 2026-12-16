@@ -1,6 +1,6 @@
 import { coursework, digitalLabs } from './projects';
 import { powerLabs } from './powerElectronics';
-import { televisionProject } from './television';
+import { televisionWorks } from './television';
 
 const [digital, power, tv] = coursework;
 export const courses = [
@@ -17,12 +17,12 @@ export const courses = [
   },
   {
     subject: tv,
-    works: [televisionProject],
+    works: televisionWorks,
     icon: 'tv',
     year: '2026',
     summary: [
-      'CATV/HFC, televisión digital terrestre y satelital.',
-      'CATV/HFC, digital terrestrial and satellite television.',
+      'CATV/HFC, televisión terrestre y satelital, sensores y compresión de video.',
+      'CATV/HFC, terrestrial and satellite TV, sensors and video compression.',
     ],
   },
 ] as const;
