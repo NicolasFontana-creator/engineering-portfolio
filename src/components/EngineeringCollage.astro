@@ -59,31 +59,36 @@ const en = Astro.props.lang === 'en';
     border-radius: inherit;
   }
   .tile img {
-    width: 124%;
+    width: 100%;
     max-width: none;
     height: 100%;
-    margin-left: -12%;
-    object-fit: cover;
+    object-fit: contain;
     transform: skewX(12deg);
   }
   .board {
     inset: 1% 4% 50% 10%;
+    background: linear-gradient(#c0c0dc, #787995);
   }
   .board img {
-    transform: skewX(12deg) rotate(-6deg) scale(1.22);
-    object-position: 50% 38%;
+    height: 114%;
+    margin-top: -3%;
+    object-position: 55% center;
   }
   .plant {
     inset: 54% 54% 0 4%;
+  }
+  .plant img {
+    width: 90%;
+    height: 79%;
+    margin-left: 7%;
   }
   .dashboard {
     inset: 54% 8% 0 49%;
   }
   .dashboard img {
-    height: 100%;
-    object-position: 50% 74%;
-    transform-origin: 50% 100%;
-    transform: skewX(12deg) translate(7%, -12%) scale(1.75);
+    height: 74%;
+    width: 88%;
+    margin-left: 7%;
   }
   .tile span {
     position: absolute;
@@ -105,7 +110,7 @@ const en = Astro.props.lang === 'en';
   @container (max-width: 440px) {
     .tile { transform: skewX(-6deg); }
     .tile img, .tile span { transform: skewX(6deg); }
-    .dashboard img { transform: skewX(6deg) translate(5%, -18%) scale(1.8); }
+    .plant img, .dashboard img { height: 65%; }
     .tile span { font-size: clamp(.66rem, 3cqw, .8rem); padding-inline: .28em; }
   }
 </style>
