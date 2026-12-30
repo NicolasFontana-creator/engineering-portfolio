@@ -51,5 +51,5 @@ export const areas = [
 export const groups = [...areas, {
   id: 'iot',
   title: ['IoT, telemetría y comunicaciones inalámbricas', 'IoT, Telemetry & Wireless Communications'],
-  works: [...telemetry, rs485],
+  works: telemetry,
 }];
