@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import board from '../assets/power/mig-mag-wire-feed-controller/pcb.webp';
-import plant from '../assets/television/branch.webp';
+import microwaveLink from '../assets/microondas/arquitectura-del-enlace.svg';
 import prototype from '../assets/rs485/prototype.webp';
 interface Props { lang: 'es' | 'en' }
 const en = Astro.props.lang === 'en';
 const photos = [
   [board, 'Placa del regulador de alambre MIG/MAG', 'MIG/MAG wire feed controller board', 'Diseño electrónico', 'Electronic design'],
   [prototype, 'Prototipo distribuido con cuatro ESP32', 'Distributed prototype with four ESP32 boards', 'Sistemas embebidos', 'Embedded systems'],
-  [plant, 'Distribución coaxial aérea en Paraná', 'Overhead coaxial distribution in Paraná', 'Telecomunicaciones', 'Telecommunications'],
+  [microwaveLink, 'Radioenlace de microondas entre Villa Fontana y Aldea María Luisa', 'Microwave link between Villa Fontana and Aldea María Luisa', 'Telecomunicaciones', 'Telecommunications'],
 ] as const;
 ---
 <div class="collage">
@@ -24,6 +24,9 @@ const photos = [
   figure {position:relative; border-radius:var(--radius); overflow:hidden; aspect-ratio:1.55; background:var(--soft)}
   figure:first-child {grid-column:1/-1;aspect-ratio:2.08}
   img {width:100%;height:100%;object-fit:cover}
+  figure:last-child {display:grid;grid-template-rows:minmax(0,1fr) auto;background:#102137}
+  figure:last-child img {object-fit:contain;object-position:center}
   figcaption {position:absolute;bottom:4%;left:4%;padding:.35em .7em;background:var(--panel);color:var(--teal);font-size:clamp(.63rem,2.3cqw,.85rem);border-radius:.4rem;font-weight:600}
+  figure:last-child figcaption {position:static;justify-self:start;margin:0 4% 4%}
   figure:first-child figcaption {left:2%}
 </style>
