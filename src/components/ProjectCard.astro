@@ -8,6 +8,7 @@ import Icon from './Icon.astro';
 interface Props {
   project: Project;
   language: number;
+  grouped?: boolean;
 }
 const { project: p, language: i } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{webp,svg}', {
@@ -16,10 +17,10 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{web
 const imagePath = i && p.image.endsWith('-es.svg') ? p.image.replace('-es.svg', '-en.svg') : p.image;
 const image = images['../assets/' + imagePath]?.default;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const featured = p.art === 'fiber' || p.art === 'microwave';
+const Heading = Astro.props.grouped ? 'h4' : 'h3';
 ---
 
-<article class:list={['project-card', { featured }]}>
+<article class="project-card">
   <div class="cover">
     {p.art ? (
       <Cover art={p.art} />
@@ -29,7 +30,7 @@ const featured = p.art === 'fiber' || p.art === 'microwave';
     <span>{p.area[i]}</span>
   </div>
   <div class="body">
-    <h3>{p.page[i] ? <a href={base + '/' + p.page[i]}>{p.name[i]}</a> : p.name[i]}</h3>
+    <Heading>{p.page[i] ? <a href={base + '/' + p.page[i]}>{p.name[i]}</a> : p.name[i]}</Heading>
     <p>{p.description[i]}</p>
     <Tags project={p} language={i} />
     <div class="status">{p.status[i]}</div>
@@ -69,25 +70,27 @@ const featured = p.art === 'fiber' || p.art === 'microwave';
     position: relative;
     overflow: hidden;
     border-radius: var(--radius) var(--radius) 0 0;
-    background: #092035;
-    height: clamp(9rem, 12vw, 10.8rem);
+    background: var(--soft);
+    height: 14rem;
+    padding-top: 3rem;
   }
   .cover :global(svg),
   .cover img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
   .cover span {
     position: absolute;
-    bottom: 0.8rem;
+    top: 0.6rem;
+    max-width: calc(100% - 2rem);
     left: 1rem;
     font: 550 0.76rem var(--mono);
     border-radius: 6px;
-    background: #081524ed;
+    background: var(--panel);
     padding: 0.28rem 0.65rem;
-    color: #90f7ff;
-    border: 1px solid #4c869d;
+    color: var(--teal);
+    border: 1px solid var(--line);
   }
   .body {
     display: flex;
@@ -96,22 +99,25 @@ const featured = p.art === 'fiber' || p.art === 'microwave';
     gap: 0.8rem;
     flex: 1;
   }
-  h3 {
+  :is(h3,h4) {
+    margin: 0;
+    letter-spacing: -.025em;
     font-size: 1.22rem;
     line-height: 1.24;
     text-wrap: pretty;
   }
-  h3 a:after {
+  :is(h3,h4) a:after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: var(--radius);
   }
-  h3 a:focus-visible {
+  :is(h3,h4) a:focus-visible {
     outline: none;
+    /* The pseudo-element draws focus around the entire card. */
   }
-  h3 a:focus-visible:after {
-    outline: 3px solid #ffd074;
+  :is(h3,h4) a:focus-visible:after {
+    outline: 3px solid var(--teal);
     outline-offset: 3px;
   }
   p {
@@ -145,18 +151,5 @@ const featured = p.art === 'fiber' || p.art === 'microwave';
   .card-footer a:hover {
     color: var(--accent);
   }
-  .featured .cover {
-    height: clamp(10rem, 15vw, 13rem);
-  }
-  .featured h3 {
-    font-size: clamp(1.4rem, 2vw, 1.65rem);
-  }
-  @media (min-width: 1131px) {
-    .featured .body {
-      padding: 1.5rem;
-    }
-    .featured p {
-      font-size: 1rem;
-    }
-  }
+  .card-footer { flex-wrap: wrap; }
 </style>

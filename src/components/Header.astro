@@ -13,7 +13,7 @@ const sections = [
   ['home', 'Inicio', 'Home'],
   ['projects', 'Proyectos', 'Projects'],
   ['coursework', 'Trabajos universitarios', 'Academic coursework'],
-  ['skills', 'Conocimientos', 'Skills'],
+  ['skills', 'Competencias técnicas', 'Technical Skills'],
   ['about', 'Sobre mí', 'About me'],
   ['contact', 'Contacto', 'Contact'],
 ];
@@ -94,7 +94,8 @@ const sections = [
       if (id === active) return;
       active = id;
       for (const a of nav.querySelectorAll('a')) {
-        if (a.hash === '#' + id) a.setAttribute('aria-current', 'location');
+        const group = ['embedded', 'telecom', 'iot'].includes(id);
+        if (a.hash === '#' + (group ? 'projects' : id === 'areas' ? 'home' : id)) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       }
       target.hash = id;
@@ -110,7 +111,7 @@ const sections = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background: #0a101ef7;
+    background: var(--panel);
     border-bottom: 1px solid var(--line);
   }
   .bar,
@@ -173,7 +174,7 @@ const sections = [
   #language {
     padding: 3px;
     border-radius: 2rem;
-    border: 1px solid #49627b;
+    border: 1px solid var(--stroke);
     font: 600 0.83rem var(--mono);
     margin-left: auto;
   }
@@ -188,7 +189,7 @@ const sections = [
   button {
     display: none;
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     nav {
       display: none;
       position: absolute;
@@ -196,7 +197,7 @@ const sections = [
       background: var(--bg);
       margin: 0;
       padding: 1rem 5%;
-      box-shadow: 0 12px 24px #0007;
+      box-shadow: 0 12px 24px #35432618;
       max-height: 75dvh;
       overflow: auto;
     }

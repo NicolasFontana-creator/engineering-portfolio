@@ -20,20 +20,19 @@ const catalog: Project[] = [
       "FTTH/GPON access network design"
     ],
     "area": [
-      "Fibra óptica",
-      "Optical access"
+      "Telecomunicaciones · Fibra óptica",
+      "Telecommunications · Optical fibre"
     ],
     "description": [
-      "Diseño de planta externa subterránea y presupuesto óptico para 246 unidades potenciales.",
-      "Underground outside plant and optical power budgeting for 246 potential premises."
+      "Planificación y dimensionamiento de una infraestructura de fibra óptica subterránea para brindar cobertura a 246 unidades potenciales distribuidas en ocho manzanas de la ciudad de Paraná.",
+      "Planning and sizing an underground fibre network for 246 potential premises across eight city blocks in Paraná."
     ],
     "status": [
       "Diseño académico",
       "Academic design"
     ],
     "technologies": [
-      "GPON",
-      "FTTH"
+      "FTTH", "GPON", "ODN", ["Fibra óptica", "Optical fibre"], ["Presupuesto óptico", "Optical power budget"]
     ],
     "page": [
       "proyectos/ftth-gpon/",
@@ -284,8 +283,8 @@ export const digitalLabs = [
       "Digital Techniques III"
     ],
     "description": [
-      "Cuatro ESP32 coordinan el acceso, el ambiente y el consumo eléctrico por un bus RS-485. Técnicas Digitales III · UTN-FRP · 2026.",
-      "Four ESP32 boards coordinate access, environmental control and energy management over RS-485. Digital Techniques III · UTN-FRP · 2026."
+      "Diseño e implementación de un sistema distribuido compuesto por cuatro microcontroladores ESP32 interconectados mediante un bus RS-485 para la supervisión y control de variables de acceso, ambiente y consumo eléctrico.",
+      "Design and implementation of a distributed system with four ESP32 microcontrollers on an RS-485 bus to monitor and control access, environmental conditions and power consumption."
     ],
     "status": [
       "Prototipo implementado y validado experimentalmente",
@@ -297,7 +296,7 @@ export const digitalLabs = [
       "RS-485",
       "UART",
       "P6",
-      "CRC-8"
+      "CRC-8", "Firmware"
     ],
     "page": [
       "trabajos-universitarios/control-distribuido-rs485/",
@@ -392,45 +391,57 @@ export const profile = [
 ];
 export const skills = [
   [
-    "Telecomunicaciones",
-    "Telecommunications",
-    "FTTH/GPON · Fibra óptica · Microondas · Redes móviles e inalámbricas · Transporte",
-    "FTTH/GPON · Optical fibre · Microwave · Mobile and wireless networks · Transport"
-  ],
-  [
-    "Redes y sistemas",
-    "Networks and systems",
-    "TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualización",
-    "TCP/IP · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Virtualization"
-  ],
-  [
-    "IoT y procesamiento de datos",
-    "IoT and data processing",
-    "LoRaWAN · TTN · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse",
-    "LoRaWAN · TTN · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse"
-  ],
-  [
-    "Sistemas embebidos",
-    "Embedded systems",
-    "Microcontroladores · Firmware · Interfaces · Sistemas digitales · Módulos RF",
-    "Microcontrollers · Firmware · Interfaces · Digital systems · RF modules"
+    "Sistemas embebidos y firmware",
+    "Embedded systems & firmware",
+    "ESP32 · C/C++ · UART · RS-485 · Integración de hardware y software · Protocolos de comunicación",
+    "ESP32 · C/C++ · UART · RS-485 · Hardware and software integration · Communication protocols"
   ],
   [
     "Diseño electrónico",
     "Electronic design",
-    "Circuitos · PCB · KiCad · Simulación",
-    "Circuits · PCB · KiCad · Simulation"
+    "Circuitos analógicos y digitales · PCB · KiCad · Simulación · Electrónica de potencia · Acondicionamiento de señales",
+    "Analogue and digital circuits · PCB · KiCad · Simulation · Power electronics · Signal conditioning"
+  ],
+  [
+    "Diseño digital · Formación académica",
+    "Digital design · Academic training",
+    "Verilog · HDL · Fundamentos de FPGA y ASIC · Arquitecturas digitales · Síntesis lógica · Pipelining",
+    "Verilog · HDL · FPGA and ASIC fundamentals · Digital architectures · Logic synthesis · Pipelining"
+  ],
+  [
+    "Telecomunicaciones",
+    "Telecommunications",
+    "FTTH/GPON · Redes ópticas · Presupuesto óptico · Radioenlaces · Microondas · Redes móviles · Comunicaciones satelitales · Transporte",
+    "FTTH/GPON · Optical networks · Optical power budgets · Radio links · Microwaves · Mobile networks · Satellite communications · Transport"
+  ],
+  [
+    "Redes IP y conectividad",
+    "IP networking & connectivity",
+    "TCP/IP · Ethernet · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Cisco · MikroTik · Packet Tracer · Virtualización",
+    "TCP/IP · Ethernet · VLAN · Switching · Routing · OSPF · DHCP · RADIUS · Cisco · MikroTik · Packet Tracer · Virtualisation"
+  ],
+  [
+    "IoT y telemetría",
+    "IoT & telemetry",
+    "LoRaWAN · TTN · The Things Stack · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse Dashboard",
+    "LoRaWAN · TTN · The Things Stack · MQTT · Node-RED · InfluxDB · SQLite · Grafana · FlowFuse Dashboard"
   ],
   [
     "Procesamiento digital de señales",
     "Digital signal processing",
-    "MATLAB · FIR/IIR · Análisis de señales · Simulación",
-    "MATLAB · FIR/IIR · Signal analysis · Simulation"
+    "MATLAB · FIR/IIR · Análisis temporal y frecuencial · Simulación",
+    "MATLAB · FIR/IIR · Time and frequency domain analysis · Simulation"
   ],
   [
-    "Software y datos",
-    "Software and data",
-    "C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs",
-    "C/C++ · JavaScript · Node.js · Git · GitHub · Astro · QGIS · RStudio · APIs"
+    "Programación y herramientas",
+    "Programming & tools",
+    "C/C++ · Python · JavaScript · Node.js · Git · GitHub · Linux · Astro · QGIS · RStudio · APIs",
+    "C/C++ · Python · JavaScript · Node.js · Git · GitHub · Linux · Astro · QGIS · RStudio · APIs"
+  ],
+  [
+    "Instrumentación y validación experimental",
+    "Instrumentation & experimental validation",
+    "Instrumentación electrónica · Mediciones eléctricas · Diagnóstico · Ensayos · Interpretación de resultados · Documentación técnica",
+    "Electronic instrumentation · Electrical measurements · Troubleshooting · Testing · Interpretation of results · Technical documentation"
   ]
 ];

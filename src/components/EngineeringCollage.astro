@@ -1,116 +1,29 @@
 ---
 import { Image } from 'astro:assets';
-import pcb from '../assets/power/dc-dc-buck-converter/pcb-revision.webp';
-import plant from '../assets/microondas/arquitectura-del-enlace.svg';
-import dashboard from '../assets/lorawan/grafana-temperatura.webp';
+import board from '../assets/power/mig-mag-wire-feed-controller/pcb.webp';
+import plant from '../assets/television/branch.webp';
+import prototype from '../assets/rs485/prototype.webp';
 interface Props { lang: 'es' | 'en' }
 const en = Astro.props.lang === 'en';
+const photos = [
+  [board, 'Placa del regulador de alambre MIG/MAG', 'MIG/MAG wire feed controller board', 'Diseño electrónico', 'Electronic design'],
+  [prototype, 'Prototipo distribuido con cuatro ESP32', 'Distributed prototype with four ESP32 boards', 'Sistemas embebidos', 'Embedded systems'],
+  [plant, 'Distribución coaxial aérea en Paraná', 'Overhead coaxial distribution in Paraná', 'Telecomunicaciones', 'Telecommunications'],
+] as const;
 ---
-
 <div class="collage">
-  <div class="tile board">
-    <Image
-      src={pcb}
-      alt={en ? 'PCB of the MIG/MAG wire feed speed controller' : 'PCB del regulador de velocidad de alambre MIG/MAG'}
-      widths={[500, 800, 972]}
-      sizes="(max-width: 800px) 92vw, 46vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-    <span>{en ? 'Electronic Design' : 'Diseño Electrónico'}</span>
-  </div>
-  <div class="tile plant">
-    <Image src={plant} alt={en ? 'Pole-mounted cabinet on the CATV network in Paraná' : 'Gabinete en poste de la red CATV de Paraná'} width={520} loading="eager" />
-    <span>{en ? 'Telecommunications' : 'Telecomunicaciones'}</span>
-  </div>
-  <div class="tile dashboard">
-    <Image src={dashboard} alt={en ? 'Historical Grafana snapshot of LoRaWAN RSSI gauges' : 'Captura histórica de los indicadores de RSSI de LoRaWAN en Grafana'} width={960} loading="eager" />
-    <span>{en ? 'Embedded & IoT Systems' : 'Sistemas Embebidos e IoT'}</span>
-  </div>
+  {photos.map(([src, es, english, label, translation], i) => (
+    <figure>
+      <Image {src} alt={en ? english : es} width={i ? 540 : 950} loading="eager" fetchpriority={i ? 'auto' : 'high'}/>
+      <figcaption>{en ? translation : label}</figcaption>
+    </figure>
+  ))}
 </div>
 <style>
-  .collage {
-    position: relative;
-    aspect-ratio: 1.29;
-    container-type: inline-size;
-    isolation: isolate;
-  }
-  .collage:before {
-    content: '';
-    position: absolute;
-    inset: -5% -2%;
-    background: radial-gradient(#40789e 1px, transparent 1.3px) 0 0/16px 16px;
-    mask-image: linear-gradient(130deg, #000, transparent 74%);
-  }
-  .tile {
-    position: absolute;
-    overflow: hidden;
-    border-radius: 1.1rem;
-    transform: skewX(-12deg);
-    background: #0c2338;
-    box-shadow: 0 0 0 1px #58dbe6;
-  }
-  .tile:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(25deg, #061729a1, transparent 44%);
-    border: 1px solid #85f9fe66;
-    border-radius: inherit;
-  }
-  .tile img {
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    object-fit: contain;
-    transform: skewX(12deg);
-  }
-  .board {
-    inset: 1% 4% 50% 10%;
-    background: linear-gradient(#c0c0dc, #787995);
-  }
-  .board img {
-    height: 114%;
-    margin-top: -3%;
-    object-position: 55% center;
-  }
-  .plant {
-    inset: 54% 54% 0 4%;
-  }
-  .plant img {
-    width: 90%;
-    height: 79%;
-    margin-left: 7%;
-  }
-  .dashboard {
-    inset: 54% 8% 0 49%;
-  }
-  .dashboard img {
-    height: 74%;
-    width: 88%;
-    margin-left: 7%;
-  }
-  .tile span {
-    position: absolute;
-    z-index: 1;
-    left: 5%;
-    bottom: 5%;
-    max-width: 90%;
-    padding: 0.32em 0.55em;
-    font-weight: 600;
-    font-size: clamp(0.72rem, 2.55cqw, 1rem);
-    line-height: 1.25;
-    text-align: center;
-    text-wrap: balance;
-    background: #06131ef5;
-    border: 1px solid var(--accent);
-    border-radius: 7px;
-    transform: skewX(12deg);
-  }
-  @container (max-width: 440px) {
-    .tile { transform: skewX(-6deg); }
-    .tile img, .tile span { transform: skewX(6deg); }
-    .plant img, .dashboard img { height: 65%; }
-    .tile span { font-size: clamp(.66rem, 3cqw, .8rem); padding-inline: .28em; }
-  }
+  .collage {display:grid; grid-template-columns:1fr 1fr; gap: clamp(7px,1vw,14px); container-type:inline-size}
+  figure {position:relative; border-radius:var(--radius); overflow:hidden; aspect-ratio:1.55; background:var(--soft)}
+  figure:first-child {grid-column:1/-1;aspect-ratio:2.08}
+  img {width:100%;height:100%;object-fit:cover}
+  figcaption {position:absolute;bottom:4%;left:4%;padding:.35em .7em;background:var(--panel);color:var(--teal);font-size:clamp(.63rem,2.3cqw,.85rem);border-radius:.4rem;font-weight:600}
+  figure:first-child figcaption {left:2%}
 </style>
