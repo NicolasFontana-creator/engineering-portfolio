@@ -11,16 +11,21 @@
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #0b1120;
-  --panel: #131f32;
-  --soft: #19283c;
-  --line: #2d4057;
-  --text: #f1f5f9;
-  --muted: #afc1d7;
-  --blue: #80b8fc;
-  --accent: #56e1ed;
-  --teal: #51dfc5;
+  color-scheme: light;
+  --olive: #70823e;
+  --cream: #f3ead8;
+  --earth: #795c44;
+  --warm: #d8853f;
+  --stroke: #758165;
+  --bg: #faf8f2;
+  --panel: #fffefa;
+  --soft: #e5e9dc;
+  --line: #dcddcf;
+  --text: #252c22;
+  --muted: #505748;
+  --blue: #41552e;
+  --accent: #46552b;
+  --teal: #354326;
   --radius: 16px;
   --mono: JetBrains, ui-monospace, monospace;
   --header: 72px;
@@ -88,9 +93,8 @@ button {
   color: var(--text);
   border-radius: 0.6rem;
 }
-/* Contorno discreto para la sección inicial */
-#home:focus-visible {
-  outline: 2px solid #334155;
+:focus-visible {
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 .container {
@@ -100,7 +104,7 @@ button {
 .surface,
 .project-card {
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, var(--panel), #101b2c);
+  background: var(--panel);
   border-radius: var(--radius);
 }
 .eyebrow {
@@ -123,24 +127,24 @@ button {
   gap: 0.6rem;
   min-height: 46px;
   padding: 0.7rem 1.1rem;
-  border: 1px solid #546e89;
+  border: 1px solid var(--stroke);
   border-radius: 9px;
   font-size: 0.94rem;
   font-weight: 620;
   line-height: 1.45;
-  background: #101e31;
+  background: var(--panel);
 }
 .btn:hover {
   border-color: var(--accent);
 }
 .btn.primary {
-  background: linear-gradient(112deg, var(--accent), #78baff);
+  background: var(--accent);
   border: 0;
-  color: #091525;
+  color: var(--bg);
 }
 .btn.primary:hover {
-  background: #97f5ff;
-  color: #081925;
+  background: var(--teal);
+  color: var(--bg);
 }
 .tags {
   gap: 0.4rem;
@@ -148,9 +152,9 @@ button {
 .tags span {
   font: 500 0.75rem/1.45 var(--mono);
   padding: 0.22rem 0.55rem;
-  background: #192e44;
-  color: #d5e8ff;
-  border: 1px solid #314962;
+  background: var(--soft);
+  color: var(--teal);
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 .status {
@@ -170,7 +174,7 @@ button {
   border-radius: 50%;
   flex: none;
 }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   :root {
     --header: 64px;
   }

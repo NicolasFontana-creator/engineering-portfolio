@@ -83,7 +83,7 @@ const { headings, en, repository } = Astro.props;
     max-height: calc(100dvh - var(--header) - 3rem);
     overflow: auto;
     scrollbar-width: thin;
-    background: #101c2e;
+    background: var(--panel);
   }
   summary {
     display: flex;
@@ -132,8 +132,8 @@ const { headings, en, repository } = Astro.props;
   }
   a[aria-current] {
     border-color: var(--accent);
-    background: #12364a;
-    color: #bcfbff;
+    background: var(--soft);
+    color: var(--teal);
   }
   a:hover {
     color: var(--accent);

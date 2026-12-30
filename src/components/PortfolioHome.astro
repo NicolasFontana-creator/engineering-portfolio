@@ -4,7 +4,9 @@ import Header from './Header.astro';
 import Icon from './Icon.astro';
 import EngineeringCollage from './EngineeringCollage.astro';
 import ProjectCard from './ProjectCard.astro';
-import { projects, profile, skills } from '../data/projects';
+import EngineeringAreas from './EngineeringAreas.astro';
+import { groups } from '../data/disciplines';
+import { profile, skills } from '../data/projects';
 import { courses } from '../data/courses';
 interface Props {
   lang: 'es' | 'en';
@@ -17,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const github = 'https://github.com/NicolasFontana-creator';
 const degree = t('Ingeniería Electrónica', 'Electronic Engineering');
 const alternate = base + (en ? '/' : '/en/');
-const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as const;
+const icons = ['chip', 'board', 'code', 'radio', 'network', 'list', 'bolt', 'code', 'board'] as const;
 ---
 
 <BaseLayout title={'Nicolás Nahuel Fontana | ' + degree} description={profile[i][0]} lang={lang}>
@@ -31,25 +33,17 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
       <div class="hero">
         <div>
           <span class="eyebrow">{t('Portfolio de ingeniería', 'Engineering portfolio')}</span>
-          <h1>Nicolás Fontana</h1>
-          <p class="specialty">
-            {t(
-              'Telecomunicaciones y Sistemas Electrónicos Embebidos',
-              'Telecommunications and Embedded Electronic Systems',
-            )}
-          </p>
-          <p class="lead">
-            {t(
-              'Me interesa desarrollar soluciones tecnológicas que integren electrónica, software y sistemas de comunicaciones, desde el diseño de circuitos y dispositivos embebidos hasta la planificación de infraestructuras de telecomunicaciones.',
-              'I am interested in developing technological solutions that integrate electronics, software, and communication systems, ranging from electronic circuit and embedded device design to telecommunications infrastructure planning.',
-            )}
-          </p>
-          <p class="lead">
-            {t(
-              'En este portfolio presento proyectos académicos y desarrollos técnicos que reflejan la aplicación de conocimientos de ingeniería mediante diseño, simulación, implementación y análisis experimental.',
-              'This portfolio showcases academic projects and technical developments that demonstrate the application of engineering knowledge through design, simulation, implementation, and experimental analysis.',
-            )}
-          </p>
+          <h1>Nicolás Nahuel Fontana</h1>
+          <p class="specialty">{t('Estudiante avanzado de Ingeniería Electrónica', 'Advanced Electronic Engineering student')}</p>
+          <p class="interests">{t('Diseño electrónico · Sistemas embebidos · Telecomunicaciones', 'Electronic design · Embedded systems · Telecommunications')}</p>
+          <p class="lead">{t(
+            'Me interesa el diseño y desarrollo de sistemas electrónicos y de comunicaciones, integrando hardware, firmware y software para la adquisición, procesamiento y transmisión de información.',
+            'I am interested in designing and developing electronic and communication systems that integrate hardware, firmware and software to acquire, process and transmit information.'
+          )}</p>
+          <p class="lead">{t(
+            'Mi formación comprende desde el diseño de circuitos electrónicos y sistemas embebidos hasta la planificación, el dimensionamiento y el análisis de infraestructuras de telecomunicaciones.',
+            'My training spans electronic circuit and embedded system design as well as the planning, dimensioning and analysis of telecommunications infrastructure.'
+          )}</p>
           <div class="actions">
             <a class="btn primary" href="#projects">
               {t('Explorar proyectos', 'Explore projects')} <Icon name="arrow" />
@@ -65,52 +59,32 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
         </div>
         <EngineeringCollage {lang} />
       </div>
-      <div class="focus surface">
-        <div>
-          <Icon name="radio" />
-          <div>
-            <h2>{t('Ingeniería en telecomunicaciones', 'Telecommunications Engineering')}</h2>
-            <p>
-              {t(
-                'Diseño, planificación, dimensionamiento y análisis de sistemas de comunicaciones.',
-                'Design, planning, dimensioning and analysis of communication systems.',
-              )}
-            </p>
-          </div>
-        </div>
-        <div>
-          <Icon name="chip" />
-          <div>
-            <h2>{t('Electrónica y sistemas embebidos', 'Electronics & Embedded Systems')}</h2>
-            <p>
-              {t(
-                'Diseño de circuitos electrónicos y desarrollo de hardware y firmware para sistemas embebidos.',
-                'Electronic circuit design and hardware and firmware development for embedded systems.',
-              )}
-            </p>
-          </div>
-        </div>
-      </div>
     </section>
+    <EngineeringAreas language={i} />
     <section id="projects">
-      <h2 class="heading">{t('Proyectos destacados', 'Featured projects')}</h2>
+      <h2 class="heading">{t('Proyectos destacados', 'Featured Projects')}</h2>
       <p class="intro">
         {t(
           'Una selección de los proyectos más representativos de mi formación académica y experiencia técnica, que reúne actividades de diseño, simulación, implementación y análisis de sistemas de ingeniería.',
           'Selected projects from my academic and technical work, covering the design, simulation, implementation and analysis of engineering systems.',
         )}
       </p>
-      <div class="project-grid">
-        {projects.map((project) => (
-          <ProjectCard project={project} language={i} />
-        ))}
-      </div>
+      {groups.map(({id, title, works}, index) => (
+        <section id={id} class="group">
+          <h3><span>0{index + 1}</span>{title[i]}</h3>
+          <div class="project-grid">
+            {works.map(project => (
+              <ProjectCard {project} language={i} grouped />
+            ))}
+          </div>
+        </section>
+      ))}
     </section>
     <div class="study">
       <section id="coursework" class="surface">
         <h2>
           <Icon name="book" />
-          {t('Trabajos universitarios', 'Academic coursework')}
+          {t('Trabajos universitarios', 'Academic Coursework')}
         </h2>
         {courses.map(({ subject, works, icon, year, summary }) => (
           <a class="course" href={base + '/' + subject.page[i]}>
@@ -130,8 +104,9 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
       <section id="skills" class="surface">
         <h2>
           <Icon name="board" />
-          {t('Conocimientos técnicos', 'Technical skills')}
+          {t('Competencias técnicas', 'Technical Skills')}
         </h2>
+        <p class="skill-note">{t('Formación académica y herramientas aplicadas en proyectos y prácticas de laboratorio.', 'Academic training and tools used in projects and laboratory work.')}</p>
         {skills.map((s, k) => (
           <div class="skill">
             <Icon name={icons[k]} />
@@ -186,7 +161,6 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     margin-top: clamp(2.5rem, 4vw, 4rem);
   }
   .hero,
-  .focus,
   .study,
   #about {
     display: grid;
@@ -195,6 +169,7 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     gap: var(--gap);
   }
   .hero {
+    column-gap:4%;
     grid-template-columns: 1.03fr 1fr;
     margin-bottom: 2rem;
   }
@@ -217,49 +192,34 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     background: linear-gradient(90deg, var(--accent), transparent);
   }
   h1 {
-    font-size: clamp(2.6rem, 5.3vw, 4.75rem);
+    font-size: clamp(2.6rem, 4.6vw, 4rem);
     letter-spacing: -0.05em;
     line-height: 1.07;
     margin: 0.75rem 0;
   }
   .specialty {
     font-weight: 640;
-    font-size: clamp(1.42rem, 2.45vw, 2.18rem);
+    font-size: clamp(1.42rem, 1.85vw, 1.65rem);
     line-height: 1.18;
     letter-spacing: -0.04em;
-    color: #a7c7f5;
+    color: var(--teal);
     text-wrap: balance;
   }
   .lead {
     font-size: 1.05rem;
     line-height: 1.55;
-    color: #d5e1ef;
-    margin: 1.35rem 0;
+    color: var(--muted);
+    margin: 1.05rem 0;
   }
-  .focus {
-    padding: 1.35rem 2rem;
-  }
-  .focus > div {
-    display: flex;
-    gap: 1.2rem;
-    align-items: center;
-  }
-  .focus > div + div {
-    border-left: 1px solid var(--line);
-    padding-left: 2rem;
-  }
-  .focus h2 {
-    font-size: 1.12rem;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.32rem;
-  }
-  .focus :global(svg),
+  .interests {color:var(--earth);font-weight:630;margin-top:1rem}
+  .group {margin-top:2.3rem}
+  .group > h3 {display:flex;gap:.85rem;align-items:baseline;margin-bottom:1rem;font-size:clamp(1.25rem,2vw,1.6rem);color:var(--teal)}
+  .group span {font:600 .94rem var(--mono);color:var(--earth);border-bottom:3px solid var(--warm)}
   .study :global(svg) {
     width: 30px;
     height: 30px;
     color: var(--accent);
   }
-  .focus p,
   .course p {
     font-size: 0.9rem;
     line-height: 1.5;
@@ -270,15 +230,12 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
   }
   .project-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap);
-  }
-  .project-grid :global(.featured) {
-    grid-column: span 2;
   }
   .study {
     align-items: stretch;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 1fr;
   }
   .study section {
     padding: clamp(1rem, 2vw, 2rem);
@@ -288,10 +245,13 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     margin-bottom: 1.3rem;
   }
   #coursework {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
     gap: 0.8rem;
   }
+  #coursework h2, #skills h2, .skill-note {grid-column:1/-1}
+  .skill-note {margin-bottom:1rem}
+  #skills {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:2rem}
   #coursework h2 {
     margin-bottom: 0.5rem;
   }
@@ -328,11 +288,13 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     height: 21px;
   }
   .skill {
-    grid-template-columns: auto 32% 1fr;
+    grid-template-columns: auto 1fr;
+    align-content:start;
     padding-block: 0.85rem;
     border-top: 1px solid var(--line);
   }
   .skill p {
+    grid-column:2;
     font-size: 0.85rem;
     line-height: 1.55;
   }
@@ -383,16 +345,11 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     .project-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .project-grid :global(.featured) {
-      grid-column: auto;
-    }
     .btn {
       font-size: 0.86rem;
       padding: 0.6rem 0.75rem;
     }
-    .study {
-      grid-template-columns: 1fr 1fr;
-    }
+
     .skill {
       gap: 0.6rem;
     }
@@ -400,8 +357,7 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
   @media (max-width: 900px) {
     .study,
     .hero,
-    #about,
-    .focus {
+    #about {
       grid-template-columns: 1fr;
       gap: 1.4rem;
     }
@@ -411,14 +367,6 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     .hero {
       max-width: 650px;
       margin-inline: auto;
-    }
-    .focus {
-      padding: 1.25rem;
-    }
-    .focus > div + div {
-      padding: 1.3rem 0 0;
-      border-left: 0;
-      border-top: 1px solid var(--line);
     }
     .course {
       flex: none;
@@ -445,10 +393,6 @@ const icons = ['radio', 'network', 'list', 'chip', 'board', 'bolt', 'code'] as c
     }
     .skill p {
       grid-column: 2;
-    }
-    .focus > div {
-      align-items: start;
-      gap: 0.8rem;
     }
     .course {
       gap: 0.6rem;
